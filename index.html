@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who carries the motion? Beethoven’s two finales for Op. 130</title>
+<meta name="description" content="Hear how the two violin parts change between Beethoven’s Große Fuge and the replacement Allegro. An independent computational study with score excerpts and replication data.">
+
+<meta name="citation_title" content="Who carries the motion? The violin parts in Beethoven’s two finales for Op. 130">
+<meta name="citation_publication_date" content="2026/12/20">
+<meta name="citation_pdf_url" content="https://github.com/BlockchainMD/beethoven-op130/raw/refs/heads/main/Beethoven_Op130_Research_Note.pdf">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="scores.js" defer></script><script src="read.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="mast" href="#top"><img width="43" height="39" src="mark.svg" alt="">Opus 130</a>
+<div><a href="#comparison">Findings</a><a href="#notation">Score</a><a href="#sources">Sources</a><a class="file" href="Beethoven_Op130_Research_Note.pdf">Paper <span>PDF</span></a></div>
+</nav></header>
+<main id="top">
+<section class="wrap hero">
+<div class="intro">
+<div class="overline">Beethoven &nbsp; / &nbsp; String Quartet No. 13</div>
+<h1>Who carries<br><em>the motion?</em></h1>
+<p class="lead">Beethoven wrote two endings for the same quartet. Listen for the fast-moving line as it passes between the violins.</p>
+<div class="actions"><a href="Beethoven_Op130_Research_Note.pdf" class="primary">Read the paper</a><a href="Beethoven_Op130_Replication.zip" download class="under">Data &amp; code <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a></div>
+<p class="by">Project initiated by <b>Jonathan S. Rouwhorst</b><br>20 December 2026 &nbsp; · &nbsp; Independent research note</p>
+</div>
+<div class="lab" id="listen">
+<div class="topline"><span>Listening study</span><span>8 bars &nbsp; · &nbsp; 2/4</span></div>
+<div class="tabs" role="group" aria-label="Choose an eight-bar passage">
+<button data-track="0" aria-pressed="true">Fugue <small>493–500</small></button>
+<button data-track="1" aria-pressed="false">Fugue <small>501–508</small></button>
+<button data-track="2" aria-pressed="false">Allegro <small>329–336</small></button>
+</div>
+<div id="map" role="img" aria-label="Note starts by part and bar"></div>
+<div class="controls">
+<audio id="audio" src="music0.mp3" preload="metadata"></audio>
+<button class="play" aria-label="Play excerpt" id="play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path id="symbol" d="M6 3l15 9L6 21z"/></svg></button>
+<input type="range" min="0" max="12" step=".01" value="0" aria-label="Playback position in seconds" id="time">
+<output id="clock">0:00 / 0:12</output>
+</div>
+<p id="listenNote" aria-live="polite">Violin II plays all 64 sixteenth notes. Each mark shows a new note, with the pitch rising or falling inside its row.</p>
+<div class="synth">Synthesized from OpenScore &nbsp; · &nbsp; Quarter note = 80</div>
+</div>
+</section>
+<div class="wrap disclosure">AI-generated analysis and text. No human peer review. <a href="#sources">Read the disclosure</a></div>
+<section id="comparison" class="wrap section">
+<div class="copy">
+<div class="overline">The finding</div>
+<h2>Which violin starts<br> the next note?</h2>
+<p>Leave out moments when the violins start together. When the viola continues a note or rests, Violin I takes <strong>41.1%</strong> of the remaining starts in the <em>Große Fuge</em> and <strong>86.3%</strong> in the later Allegro.</p>
+<p>That difference is 45.1 percentage points using the unrounded counts. Change the viola’s role or restrict the fugue to the Allegro’s meter to see what holds up.</p>
+</div>
+<div class="chart">
+<div class="chartTitle">First violin’s share</div>
+<div class="switches" role="group" aria-label="Viola condition">
+<button aria-pressed="true" data-va="0">Viola holds or rests</button>
+<button aria-pressed="false" data-va="1">Viola starts</button>
+</div>
+<label><input id="meter" type="checkbox"> Compare only bars in 2/4</label>
+<div id="results" aria-live="polite">
+<div class="entry fugue"><div><span>Große Fuge</span><strong>41.1%</strong></div><div class="rail"><div></div></div><div class="num"></div></div>
+<div class="entry allegro"><div><span>Allegro</span><strong>86.3%</strong></div><div class="rail"><div></div></div><div class="num"></div></div>
+<p id="readout"></p>
+</div>
+</div>
+</section>
+<section id="notation" class="wrap section">
+<div class="copy">
+<div class="overline">The score</div>
+<h2>Seven bars change<br> the answer.</h2>
+<p>A long note with two strokes on its stem can stand for a series of sixteenths. Counting just the written noteheads can make three players seem to hold notes while the fourth moves alone.</p>
+<p>In two extended fugatos, that literal reading gives Violin I 16 of 28 starts against three continuing parts. Spelling out the repetitions in seven bars gives it <strong>none of the 12</strong> that remain. The larger contrast between the finales survives. In the <a href="example2.png">Allegro</a> the first violin keeps its moving line below the second violin’s highest note in measures 329–335.</p>
+</div>
+<figure class="plate"><a href="repeats.png" aria-label="Enlarge the score of measures 176 through 181"><img src="repeats.png" alt="Quartet score of the fugue, measures 176 to 181. Two strokes cross the stems of all three lower parts in measure 179."></a>
+<figcaption><b>Große Fuge, mm. 176–181</b><br>Look at the lower three parts in the fourth bar. OpenScore 10502527, p. 9. <a href="repeats.png">Enlarge score</a></figcaption></figure>
+</section>
+<section class="wrap section">
+<div class="copy">
+<div class="overline">A second comparison</div>
+<h2>Do they trade places?</h2>
+<p>Within each bar, follow the notes begun by just one violin. Mark a switch whenever the next such note belongs to the other player. In measure 501 of the fugue, the order is II, I, I, I. That makes one switch in three pairs.</p>
+<p>In 2/4 the switch rates draw close, even though different violinists take most of the separate starts without the viola. Only some sections of the fugue use this meter. The similar rates do not establish a general rule.</p>
+</div>
+<div class="compare">
+<table><caption>How often the violin changes</caption><thead><tr><th scope="col">Selection</th><th scope="col">Switches / pairs</th><th scope="col">Rate</th></tr></thead>
+<tbody><tr><th scope="row">Fugue, all meters</th><td>463 / 1,632</td><td>28.4%</td></tr><tr><th scope="row">Fugue, 2/4 only</th><td>16 / 349</td><td>4.6%</td></tr><tr><th scope="row">Allegro, all in 2/4</th><td>38 / 743</td><td>5.1%</td></tr></tbody></table>
+<a href="example1.png"><img src="example1.png" loading="lazy" alt="Fugue measures 499 to 504. The quick figure moves to Violin I in bar 501."></a>
+<div class="synth">OpenScore 10502527, p. 17 &nbsp; · &nbsp; Measures 499–504</div>
+</div>
+</section>
+</main>
+<footer id="sources"><div class="wrap bottom">
+<div><h2>Read and replicate</h2>
+<a class="paperLink" href="Beethoven_Op130_Research_Note.pdf">Research note <span>PDF · 9 pages</span></a>
+<a class="paperLink" href="Beethoven_Op130_Replication.zip" download>Data and code <span>ZIP · 1.1 MB</span></a>
+<p class="cite"><b>Suggested citation</b><br><i>Who carries the motion? The violin parts in Beethoven’s two finales for Op. 130.</i> First public edition, 20 December 2026. <a href="https://github.com/BlockchainMD/beethoven-op130/">github.com/BlockchainMD/beethoven-op130</a></p>
+</div>
+<div class="fine">
+<h3>Context and sources</h3>
+<p><a href="https://doi.org/10.17863/CAM.65136">Rachel Stroud</a> identified Op. 130 as an exception in the late quartets’ note counts. This study compares the endings, using sections described by <a href="https://riviste.paviauniversitypress.it/index.php/phi/article/download/2016/2149">Megan Ross</a>. The counts describe specific digital scores. They do not establish Beethoven’s intent.</p>
+<p>Score examples and synthesized audio use the <a href="https://github.com/OpenScore/StringQuartets">OpenScore String Quartet Corpus</a> (CC0). The <a href="https://github.com/DCMLab/ABC">Annotated Beethoven Corpus</a> data, reduced to player starts, and the related figure follow <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The <a href="https://music21.org/music21docs/about/referenceCorpus.html">music21</a> fugue supplies a separate check. Source revisions and attribution are in the archive.</p>
+<h3>Disclosure</h3>
+<p>Jonathan S. Rouwhorst initiated the project. AI assistants conducted the literature search, designed and ran the analysis, drafted the text and simulated a critical review. This exploratory study was independently published without human peer review. The sound examples share a study tempo and omit expressive markings.</p>
+</div></div></footer>
+</body></html>
